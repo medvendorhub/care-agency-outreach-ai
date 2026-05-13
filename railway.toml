@@ -1,0 +1,25 @@
+[build]
+builder = "nixpacks"
+
+[deploy]
+startCommand = "streamlit run dashboard/app.py --server.port $PORT"
+healthcheckPath = "/"
+healthcheckTimeout = 100
+
+[[services]]
+name = "web"
+startCommand = "streamlit run dashboard/app.py --server.port $PORT"
+
+[[services]]
+name = "worker"
+startCommand = "python agent/orchestrator.py"
+
+[[services]]
+name = "scheduler"
+startCommand = "python agent/scheduler.py"
+
+# NOTE: Railway Cron jobs are typically configured in the Railway Dashboard 
+# under "New Service" -> "Cron Job". 
+# The commands would be:
+# Scraper (8am UTC): python agent/scraper.py
+# Emailer (9am UTC): python agent/emailer.py

@@ -1,0 +1,22 @@
+# Python
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Environment
+.env
+.venv
+env/
+venv.bak/
+ENV/
+
+# Database
+*.db
+*.sqlite3
+
+# Project specific
+logs/
+*.log
+.pytest_cache/
+.DS_Store

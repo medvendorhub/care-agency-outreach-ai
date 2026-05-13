@@ -1,0 +1,11 @@
+requests
+sqlalchemy
+streamlit
+python-dotenv
+pydantic
+pydantic-settings
+httpx
+groq
+beautifulsoup4
+apscheduler
+psycopg2-binary
