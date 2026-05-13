@@ -9,3 +9,4 @@ groq
 beautifulsoup4
 apscheduler
 psycopg2-binary
+schedule

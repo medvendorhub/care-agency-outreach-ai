@@ -7,16 +7,20 @@ import sys
 logging.basicConfig(level=logging.INFO)
 logger = logging.getLogger(__name__)
 
-def run_bulk_campaign():
+def run_bulk_campaign(auto_send=False):
     orchestrator = OutreachOrchestrator()
     leads = orchestrator.get_uncontacted_leads(limit=10)
     
     if not leads:
-        print("\n--- No new leads found. Run the scraper first! ---")
+        if not auto_send:
+            print("\n--- No new leads found. Run the scraper first! ---")
         return
 
-    print(f"\n🚀 Starting Outreach Campaign ({len(leads)} leads found)")
-    print("="*50)
+    if auto_send:
+        logger.info(f"🤖 AUTO-PILOT: Starting outreach for {len(leads)} leads...")
+    else:
+        print(f"\n🚀 Starting Outreach Campaign ({len(leads)} leads found)")
+        print("="*50)
 
     for lead in leads:
         print(f"\n📍 AGENCY: {lead.name}")
@@ -38,7 +42,10 @@ def run_bulk_campaign():
             print(draft)
             print("-" * 30)
             
-            choice = input(f"\n📩 SEND this email to {email}? (y/n/skip): ").lower().strip()
+            if auto_send:
+                choice = 'y'
+            else:
+                choice = input(f"\n📩 SEND this email to {email}? (y/n/skip): ").lower().strip()
             
             if choice == 'y':
                 print("Sending...")
@@ -64,4 +71,5 @@ def run_bulk_campaign():
     print("Check your dashboard to see updated statuses.")
 
 if __name__ == "__main__":
-    run_bulk_campaign()
+    is_auto = "--auto" in sys.argv
+    run_bulk_campaign(auto_send=is_auto)

@@ -1,23 +1,43 @@
-from celery import Celery
-from apscheduler.schedulers.background import BackgroundScheduler
-import os
+import schedule
+import time
+import logging
+import subprocess
+from datetime import datetime
 
-# Celery Configuration
-REDIS_URL = os.getenv("REDIS_URL", "redis://localhost:6379/0")
-app = Celery('outreach_tasks', broker=REDIS_URL)
+# Setup logging
+logging.basicConfig(level=logging.INFO)
+logger = logging.getLogger(__name__)
 
-@app.task
-def run_daily_outreach():
-    print("Running daily outreach task...")
-    # Logic to fetch leads and send emails
+def run_scraper():
+    logger.info(f"⏰ Starting scheduled SCRAPER at {datetime.now()}")
+    try:
+        subprocess.run(["python", "-m", "agent.scraper"], check=True)
+        logger.info("✅ Scheduled Scraper finished successfully.")
+    except Exception as e:
+        logger.error(f"❌ Scheduled Scraper failed: {e}")
 
-# APScheduler for cron-like jobs
-scheduler = BackgroundScheduler()
+def run_outreach():
+    logger.info(f"⏰ Starting scheduled OUTREACH at {datetime.now()}")
+    try:
+        subprocess.run(["python", "-m", "agent.bulk_outreach", "--auto"], check=True)
+        logger.info("✅ Scheduled Outreach finished successfully.")
+    except Exception as e:
+        logger.error(f"❌ Scheduled Outreach failed: {e}")
 
-def start_scheduler():
-    # Example: Run daily outreach at 9 AM
-    # scheduler.add_job(run_daily_outreach.delay, 'cron', hour=9)
-    scheduler.start()
+def start_forever():
+    logger.info("🚀 Internal Scheduler Started (24/7 mode)")
+    
+    # Schedule Scraper at 08:00 AM daily
+    schedule.every().day.at("08:00").do(run_scraper)
+    
+    # Schedule Outreach at 09:00 AM daily
+    schedule.every().day.at("09:00").do(run_outreach)
+
+    while True:
+        schedule.run_pending()
+        time.sleep(60) # Check every minute
 
 if __name__ == "__main__":
-    print("Scheduler placeholder ready.")
+    # For testing, you can uncomment this to run immediately
+    # run_scraper() 
+    start_forever()
