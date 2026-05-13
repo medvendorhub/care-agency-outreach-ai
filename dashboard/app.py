@@ -1,6 +1,13 @@
 import streamlit as st
 import pandas as pd
 from datetime import datetime, timedelta
+from models.base import SessionLocal
+from models.agency import CareAgency
+from models.outreach import OutreachLog
+from sqlalchemy import func
+import logging
+import threading
+from agent.scheduler import start_forever # Our internal scheduler
 import random
 
 # --- CONFIGURATION ---
@@ -96,7 +103,18 @@ st.markdown("""
     </style>
 """, unsafe_allow_html=True)
 
-# --- MOCK DATA ---
+# --- BACKGROUND AGENT ---
+@st.cache_resource
+def launch_agent():
+    logger.info("🧵 Launching Background Outreach Agent thread...")
+    thread = threading.Thread(target=start_forever, daemon=True)
+    thread.start()
+    return True
+
+# Initialize background agent
+launch_agent()
+
+# --- THEME & UI ---
 if 'leads_df' not in st.session_state:
     st.session_state.leads_df = pd.DataFrame([
         {"id": 1, "Agency": "Healthy Hearts Care", "Region": "London", "Rating": "Outstanding", "Status": "New", "Calls": 0},
