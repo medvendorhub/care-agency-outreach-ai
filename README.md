@@ -1,68 +1,67 @@
-# Care Agency Outreach Agent
+# 🤖 CarePulse AI: Autonomous Care Agency Outreach Agent
 
-An automated system for scraping care agency data, managing outreach campaigns, and tracking results via a Streamlit dashboard.
+> A "Cyber-Industrial" AI lead generation and outreach system designed to automate the B2B sales funnel for UK Care Agencies.
 
-## Features
-- **Scraper**: Automated care agency data extraction using Playwright and BeautifulSoup4.
-- **Emailer**: Personalized outreach via SendGrid.
-- **Scheduler**: Automated tasks managed by Celery and APScheduler.
-- **Dashboard**: Real-time monitoring and management with Streamlit.
-- **Database**: Persistent storage with SQLAlchemy and PostgreSQL.
+![License](https://img.shields.io/badge/license-MIT-blue.svg)
+![Python](https://img.shields.io/badge/python-3.9%2B-blue.svg)
+![AI](https://img.shields.io/badge/LLM-Llama--3.1-orange.svg)
+![Platform](https://img.shields.io/badge/Deployment-Railway.app-green.svg)
 
-## Folder Structure
-```
-/agent       - Scraper, emailer, scheduler, and calendar integration
-/models      - SQLAlchemy ORM models
-/dashboard   - Streamlit application
-/config      - Configuration and environment settings
-/tests       - Unit and integration tests
-```
+## 🚀 The Vision
+CarePulse AI is not just a scraper—it's a fully autonomous sales representative. It navigates the UK care market, identifies high-value agencies via Google Maps, crawls their websites for contact intelligence, and uses **Llama-3.1 (Groq)** to draft hyper-personalized, high-conversion outreach emails.
 
-## Setup Instructions
+## 🛠️ Technical Architecture
 
-### 1. Prerequisites
-- Python 3.10+
-- PostgreSQL
-- Redis (for Celery)
+### 1. Data Intelligence (The Scraper)
+- **Engine**: Google Maps API + BeautifulSoup4.
+- **Capabilities**: Extracts provider names, ratings, addresses, and crawls websites to bypass the "missing email" bottleneck common in care sector data.
 
-### 2. Installation
-1. Clone the repository:
+### 2. Cognitive Engine (The AI)
+- **Model**: `Llama-3.1-8b-instant` via Groq.
+- **Strategy**: Uses "Contextual Injection" to generate emails based on the specific services offered by the agency (e.g., Domiciliary Care, Dementia Support).
+
+### 3. Command Center (The Dashboard)
+- **Stack**: Streamlit (Cyber-Industrial Design System).
+- **Features**: Real-time lead tracking, response rate analytics, and "Manual Override" for approving AI-generated drafts.
+
+### 4. Autonomous Infrastructure
+- **Internal Scheduler**: A custom background thread architecture that allows 24/7 operation on cloud platforms like Railway without needing external cron services.
+- **Persistence**: PostgreSQL backend with SQLAlchemy ORM for scalable lead management.
+
+## 📦 Installation & Setup
+
+1. **Clone the repository:**
    ```bash
-# Care Agency Outreach Agent 🚀
-
-AI-powered lead generation and outreach system for UK Care Agencies.
-
-## 🚀 Deployment (Railway.app)
-
-### 1. Variables to set in Railway:
-- `GROQ_API_KEY`: Your Groq API Key.
-- `GOOGLE_MAPS_API_KEY`: Your Google Maps API Key.
-- `GMAIL_USER`: Your Gmail address.
-- `GMAIL_APP_PASSWORD`: 16-character Google App Password.
-- `DATABASE_URL`: Provided automatically by Railway PostgreSQL plugin.
-
-### 2. Cron Jobs (Automation):
-Go to **New -> Cron Job** in Railway and add these:
-- **Daily Scraper** (8am): `0 8 * * *` -> Command: `python -m agent.scraper`
-- **Daily Outreach** (9am): `0 9 * * *` -> Command: `python -m agent.bulk_outreach` (Note: Use `--auto-send` if you want it fully automated).
-
-## 🛠 Local Setup
-1. `pip install -r requirements.txt`
-2. `python setup_project.py`
-3. `python -m agent.scraper`
-4. `streamlit run dashboard/app.py`
-
-### 3. Configuration
-1. Copy the example environment file:
-   ```bash
-   cp .env.example .env
+   git clone https://github.com/medvendorhub/care-agency-outreach-ai.git
+   cd care-agency-outreach-agent
    ```
-2. Update the `.env` file with your credentials (API keys, database URL, etc.).
 
-### 4. Running the Application
-- **Dashboard**: `streamlit run dashboard/app.py`
-- **Celery Worker**: `celery -A agent.scheduler worker --loglevel=info`
-- **Scraper**: `python agent/scraper.py`
+2. **Install dependencies:**
+   ```bash
+   pip install -r requirements.txt
+   ```
 
-## License
-MIT
+3. **Configure Environment Variables:**
+   Create a `.env` file with:
+   - `GROQ_API_KEY`: For AI generation.
+   - `GOOGLE_MAPS_API_KEY`: For lead discovery.
+   - `GMAIL_APP_PASSWORD`: For outreach delivery.
+   - `DATABASE_URL`: PostgreSQL or SQLite.
+
+4. **Launch the Command Center:**
+   ```bash
+   streamlit run dashboard/app.py
+   ```
+
+## ☁️ Cloud Deployment
+Optimized for **Railway.app** with a "single-service" architecture. The dashboard and the autonomous worker run in parallel to stay within free-tier resource limits while maintaining 100% uptime.
+
+## 📈 Portfolio Impact
+This project demonstrates expertise in:
+- **Autonomous Agent Design**
+- **LLM Integration & Prompt Engineering**
+- **Cloud Infrastructure & PostgreSQL**
+- **Full-stack Python (Streamlit/SQLAlchemy)**
+
+---
+Developed with ❤️ for the UK Care Sector.
